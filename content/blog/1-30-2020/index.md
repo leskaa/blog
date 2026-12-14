@@ -1,9 +1,10 @@
 ---
 title: Hosting Side Projects for Free
 date: "2020-01-30T18:04:18+00:00"
-description: "Students should not be limited by the costs of cloud hosting 
-when determining what projects they want to build. Here are some ways to host
-your next side project without paying for anything."
+description: >-
+  Students should not be limited by the costs of cloud hosting
+  when determining what projects they want to build. Here are some ways to host
+  your next side project without paying for anything.
 ---
 
 A critical part of your resume as a new developer is your portfolio. Before

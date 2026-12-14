@@ -1,16 +1,18 @@
-const assert = require("node:assert/strict")
-const { readFileSync, statSync } = require("node:fs")
-const path = require("node:path")
-const test = require("node:test")
-const { siteMetadata } = require("../gatsby-config")
+import assert from "node:assert/strict"
+import { readFileSync, statSync } from "node:fs"
+import path from "node:path"
+import test from "node:test"
+import { fileURLToPath } from "node:url"
+import { siteMetadata } from "../src/site.mjs"
 
-const publicDir = path.join(__dirname, "../public")
+const publicDir = fileURLToPath(new URL("../dist/", import.meta.url))
+const siteUrl = process.env.SITE_URL ?? "http://localhost:4321"
 const postPath = "/1-30-2020/"
 const postTitle = "Hosting Side Projects for Free"
 const postDescription =
   "Students should not be limited by the costs of cloud hosting when determining what projects they want to build. Here are some ways to host your next side project without paying for anything."
 
-const read = file => readFileSync(path.join(publicDir, file), "utf8")
+const read = (file) => readFileSync(path.join(publicDir, file), "utf8")
 
 function tags(html, tag) {
   return Array.from(
@@ -37,7 +39,7 @@ for (const [file, title, description] of [
     assert.deepEqual(
       Array.from(
         head.matchAll(/<title\b[^>]*>([^<]*)<\/title>/g),
-        match => match[1]
+        (match) => match[1]
       ),
       [`${title} | ${siteMetadata.title}`]
     )
@@ -55,8 +57,8 @@ for (const [file, title, description] of [
     ]) {
       assert.deepEqual(
         meta
-          .filter(tag => tag[attribute] === key)
-          .map(tag => tag.content.replace(/\s+/g, " ")),
+          .filter((tag) => tag[attribute] === key)
+          .map((tag) => tag.content.replace(/\s+/g, " ")),
         [value],
         key
       )
@@ -66,31 +68,31 @@ for (const [file, title, description] of [
 
 test("the home page advertises an RSS feed with an absolute post permalink", () => {
   const feed = tags(read("index.html"), "link").find(
-    tag => tag.rel === "alternate" && tag.type === "application/rss+xml"
+    (tag) => tag.rel === "alternate" && tag.type === "application/rss+xml"
   )
   assert.equal(feed?.href, "/rss.xml")
   const rss = read(feed.href)
   const item = rss
     .match(/<item>[\s\S]*?<\/item>/g)
-    ?.find(entry => entry.includes(`<title><![CDATA[${postTitle}]]></title>`))
+    ?.find((entry) => entry.includes(postTitle))
   assert.ok(item, "RSS contains the published post")
-  const permalink = new URL(postPath, siteMetadata.siteUrl).href
+  const permalink = new URL(postPath, siteUrl).href
   assert.ok(item.includes(`<link>${permalink}</link>`), "RSS item link")
   assert.ok(item.includes(`>${permalink}</guid>`), "RSS item GUID")
-  assert.match(item, /<content:encoded>&lt;p&gt;A critical part of your resume/)
+  assert.match(item, /<content:encoded>[\s\S]*?A critical part of your resume/)
 })
 
 test("portrait variants are published and the post retains its Markdown image", () => {
   const images = tags(read("index.html"), "img")
   const portrait = images.find(
-    image => image.alt === siteMetadata.author && image.src
+    (image) => image.alt === siteMetadata.author && image.src
   )
   assert.ok(portrait, "the portrait renders even without JavaScript")
   const sources = portrait.srcset
     .split(",")
-    .map(variant => variant.trim().split(/\s+/)[0])
+    .map((variant) => variant.trim().split(/\s+/)[0])
   assert.ok(
-    sources.some(src => src !== portrait.src),
+    sources.some((src) => src !== portrait.src),
     "the portrait has an alternate source for higher-density screens"
   )
   for (const src of new Set([portrait.src, ...sources])) {
@@ -99,7 +101,7 @@ test("portrait variants are published and the post retains its Markdown image", 
   }
 
   const markdownImage = tags(read(`${postPath}index.html`), "img").find(
-    image => image.alt === "AWS Lambda"
+    (image) => image.alt === "AWS Lambda"
   )
   assert.match(markdownImage?.src, /^https:\/\/d1\.awsstatic\.com\/.*\.png$/)
 })

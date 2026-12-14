@@ -1,0 +1,71 @@
+---
+import { render, type CollectionEntry } from "astro:content"
+import Bio from "../components/Bio.astro"
+import BlogLayout from "../layouts/BlogLayout.astro"
+import { formatDate, getPosts, postPath } from "../posts"
+
+interface Props {
+  post: CollectionEntry<"posts">
+  previous?: CollectionEntry<"posts">
+  next?: CollectionEntry<"posts">
+}
+
+export async function getStaticPaths() {
+  const posts = await getPosts()
+  return posts.map((post, index) => ({
+    params: { slug: post.id },
+    props: { post, previous: posts[index + 1], next: posts[index - 1] },
+  }))
+}
+
+const { post, previous, next } = Astro.props
+const { Content } = await render(post)
+const { title, date, description } = post.data
+---
+
+<BlogLayout title={title} description={description}>
+  <article>
+    <header>
+      <h1>{title}</h1>
+      <p>
+        <time datetime={date.toISOString()}>{formatDate(date)}</time>
+      </p>
+    </header>
+    <section>
+      <Content />
+    </section>
+    <hr />
+    <footer>
+      <Bio />
+    </footer>
+  </article>
+  {(previous || next) && (
+    <nav aria-label="Adjacent posts">
+      {previous && (
+        <a href={postPath(previous.id)} rel="prev">
+          ← {previous.data.title}
+        </a>
+      )}
+      {next && (
+        <a href={postPath(next.id)} rel="next">
+          {next.data.title} →
+        </a>
+      )}
+    </nav>
+  )}
+</BlogLayout>
+
+<style>
+  h1 {
+    margin-bottom: 0;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1.4rem;
+  }
+  [rel="next"] {
+    margin-left: auto;
+  }
+</style>

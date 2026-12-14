@@ -1,95 +1,42 @@
 {
   "name": "blog",
   "private": true,
-  "description": "Leskaa's blog powered by Gatsby and Markdown",
+  "description": "Async Apprentice, a static Markdown blog powered by Astro",
   "version": "0.1.0",
   "author": "Alex Leska <alexander.j.leska@gmail.com>",
-  "bugs": {
-    "url": "https://github.com/gatsbyjs/gatsby/issues"
-  },
-  "packageManager": "yarn@4.19.0",
-  "engines": {
-    "node": ">=22.12.0 <26"
-  },
-  "dependencies": {
-    "gatsby": "^5.16.1",
-    "gatsby-plugin-feed": "^5.16.0",
-    "gatsby-plugin-image": "^3.16.0",
-    "gatsby-plugin-manifest": "^5.16.0",
-    "gatsby-plugin-sharp": "^5.16.0",
-    "gatsby-plugin-typography": "^5.16.0",
-    "gatsby-remark-copy-linked-files": "^6.16.0",
-    "gatsby-remark-images": "patch:gatsby-remark-images@npm%3A7.16.0#./.yarn/patches/gatsby-remark-images-query-string.patch",
-    "gatsby-remark-prismjs": "^7.16.0",
-    "gatsby-remark-responsive-iframe": "^6.16.0",
-    "gatsby-remark-smartypants": "^6.16.0",
-    "gatsby-source-filesystem": "patch:gatsby-source-filesystem@npm%3A5.16.0#./.yarn/patches/gatsby-source-filesystem-file-type.patch",
-    "gatsby-transformer-remark": "^6.16.0",
-    "gatsby-transformer-sharp": "^5.16.0",
-    "prismjs": "^1.30.0",
-    "react": "^18.3.1",
-    "react-dom": "^18.3.1",
-    "react-typography": "^0.16.19",
-    "typeface-cabin-condensed": "^0.0.72",
-    "typeface-patua-one": "^0.0.71",
-    "typography": "^0.16.19",
-    "typography-theme-funston": "^0.16.19"
-  },
-  "devDependencies": {
-    "@babel/core": "^7.29.6",
-    "prettier": "^1.19.1"
-  },
-  "resolutions": {
-    "@ardatan/relay-compiler/immutable": "3.8.4",
-    "@graphql-codegen/plugin-helpers/lodash": "4.18.1",
-    "@graphql-tools/code-file-loader@npm:^7.3.23": "patch:@graphql-tools/code-file-loader@npm%3A7.3.23#./.yarn/patches/graphql-tools-code-file-loader-aggregate-error.patch",
-    "@graphql-tools/load@npm:^7.8.14": "patch:@graphql-tools/load@npm%3A7.8.14#./.yarn/patches/graphql-tools-load-aggregate-error.patch",
-    "@graphql-tools/utils": "12.0.1",
-    "@parcel/bundler-default@npm:2.8.3": "2.16.4",
-    "@parcel/cache@npm:2.8.3": "2.16.4",
-    "@parcel/compressor-raw@npm:2.8.3": "2.16.4",
-    "@parcel/core@npm:2.8.3": "2.16.4",
-    "@parcel/namer-default@npm:2.8.3": "2.16.4",
-    "@parcel/optimizer-terser@npm:2.8.3": "2.16.4",
-    "@parcel/packager-js@npm:2.8.3": "2.16.4",
-    "@parcel/packager-raw@npm:2.8.3": "2.16.4",
-    "@parcel/plugin@npm:2.8.3": "2.16.4",
-    "@parcel/reporter-dev-server@npm:2.8.3": "2.16.4",
-    "@parcel/resolver-default@npm:2.8.3": "2.16.4",
-    "@parcel/runtime-js@npm:2.8.3": "2.16.4",
-    "@parcel/transformer-js@npm:2.8.3": "2.16.4",
-    "@parcel/transformer-json@npm:2.8.3": "2.16.4",
-    "cheerio-select/css-what": "8.1.0",
-    "css-minimizer-webpack-plugin/serialize-javascript": "7.1.5",
-    "css-select/css-what": "8.1.0",
-    "external-editor/tmp": "0.2.7",
-    "gatsby-core-utils@npm:^4.16.0": "patch:gatsby-core-utils@npm%3A4.16.0#./.yarn/patches/gatsby-core-utils-file-type.patch",
-    "gatsby-core-utils/file-type": "21.3.1",
-    "gatsby-source-filesystem/file-type": "21.3.1",
-    "gatsby/cookie": "0.7.2",
-    "gatsby/path-to-regexp": "0.1.13",
-    "gatsby/uuid": "11.1.1",
-    "gatsby/webpack": "5.104.1",
-    "gatsby/webpack-dev-middleware": "7.4.6",
-    "query-string": "10.0.1",
-    "sharp": "0.35.6"
-  },
-  "homepage": "https://github.com/gatsbyjs/gatsby-starter-blog#readme",
-  "keywords": [
-    "gatsby"
-  ],
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/gatsbyjs/gatsby-starter-blog.git"
+    "url": "https://github.com/leskaa/blog.git"
+  },
+  "packageManager": "yarn@4.19.0",
+  "engines": {
+    "node": ">=22.23.4"
   },
   "scripts": {
-    "build": "gatsby build",
-    "develop": "gatsby develop",
-    "format": "prettier --write \"**/*.{js,jsx,json,md}\"",
-    "start": "npm run develop",
-    "serve": "gatsby serve",
-    "clean": "gatsby clean",
-    "test": "gatsby build && node --test test/site.test.js"
+    "start": "astro dev",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "astro build && node --test test/site.test.mjs",
+    "format": "prettier --write astro.config.mjs \"src/**/*.{astro,ts,mjs,css}\" \"content/**/*.md\" \"test/**/*.mjs\""
+  },
+  "dependencies": {
+    "@astrojs/rss": "^4.0.20",
+    "@fontsource/cabin-condensed": "^5.3.1",
+    "@fontsource/patua-one": "^5.3.1",
+    "astro": "7.5.1",
+    "sharp": "^0.35.6"
+  },
+  "resolutions": {
+    "css-select/css-what": "8.1.0",
+    "svgo/css-what": "8.1.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "~6.0.3"
   }
 }

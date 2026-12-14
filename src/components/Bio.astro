@@ -1,0 +1,39 @@
+---
+import { Image } from "astro:assets"
+import portrait from "../../content/assets/profile-pic.jpg"
+import { siteMetadata } from "../site.mjs"
+---
+
+<div class="bio">
+  <Image
+    src={portrait}
+    alt={siteMetadata.author}
+    width={50}
+    height={50}
+    densities={[1, 2]}
+    loading="eager"
+  />
+  <p>
+    Written by <strong>{siteMetadata.author}</strong>. A Software Engineer
+    Intern from Minneapolis who is obsessed with GraphQL.
+    <a href={`https://github.com/${siteMetadata.github}`}>
+      You should follow him on GitHub
+    </a>
+  </p>
+</div>
+
+<style>
+  .bio {
+    display: flex;
+    gap: 0.7rem;
+    margin-bottom: 2.5rem;
+    align-items: flex-start;
+  }
+  img {
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  p {
+    margin: 0;
+  }
+</style>

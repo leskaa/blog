@@ -1,0 +1,39 @@
+---
+import Bio from "../components/Bio.astro"
+import BlogLayout from "../layouts/BlogLayout.astro"
+import { formatDate, getPosts, postPath } from "../posts"
+
+const posts = await getPosts()
+---
+
+<BlogLayout title="All posts" home>
+  <Bio />
+  {posts.map(({ id, data }) => (
+    <article>
+      <header>
+        <h2>
+          <a href={postPath(id)}>{data.title}</a>
+        </h2>
+        <small>
+          <time datetime={data.date.toISOString()}>
+            {formatDate(data.date)}
+          </time>
+        </small>
+      </header>
+      <p>{data.description}</p>
+    </article>
+  ))}
+</BlogLayout>
+
+<style>
+  h2 {
+    font-size: 1.2rem;
+    margin-bottom: 0.35rem;
+  }
+  h2 a {
+    text-decoration: none;
+  }
+  h2 a:hover {
+    text-decoration: underline;
+  }
+</style>
