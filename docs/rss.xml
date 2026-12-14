@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>Async Apprentice</title><description>A blog about internships in the tech industry.</description><link>https://leskaa.github.io/blog/</link><item><title>Hosting Side Projects for Free</title><link>https://leskaa.github.io/blog/1-30-2020/</link><guid isPermaLink="true">https://leskaa.github.io/blog/1-30-2020/</guid><description>Students should not be limited by the costs of cloud hosting when determining what projects they want to build. Here are some ways to host your next side project without paying for anything.</description><pubDate>Thu, 30 Jan 2020 18:04:18 GMT</pubDate><content:encoded>&lt;p&gt;A critical part of your resume as a new developer is your portfolio. Before
+you have a strong set of internships, your university and projects define
+your ability to obtain interviews.&lt;/p&gt;
+&lt;p&gt;Students should not be limited by the costs of cloud hosting when determining
+what projects they want to build. Here are some ways to host your next side
+project without paying for anything.&lt;/p&gt;
+&lt;h2 id=&quot;static-site&quot;&gt;Static Site&lt;/h2&gt;
+&lt;p&gt;Static site hosts are a great way to release your front end projects for free.
+I use GitHub Pages to host my portfolio site and Netlify to host other projects.
+I like how easy it is to get started with both of these platforms. They both offer
+relatively nice looking subdomains for free. Netlify also makes deploying more
+complex projects easier. &lt;a href=&quot;https://twitter.com/hashtag/typescript?src=hashtag_click&quot;&gt;#typescript&lt;/a&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;GitHub Pages
+&lt;ul&gt;
+&lt;li&gt;username.github.io&lt;/li&gt;
+&lt;li&gt;10 builds per hour&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Netlify
+&lt;ul&gt;
+&lt;li&gt;app-name.netlify.com&lt;/li&gt;
+&lt;li&gt;3 builds per minute&lt;/li&gt;
+&lt;li&gt;automates deployment&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;github-student-developer-pack&quot;&gt;GitHub Student Developer Pack&lt;/h2&gt;
+&lt;p&gt;The GitHub Student Developer Pack is a great resource that provides cloud
+hosting credits to high school and university students. You can get domain
+registration for your side projects. A few cloud providers also give out
+credits for students to use paid hosting services. Here are some notable
+inclusions in the pack.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;name.com
+&lt;ul&gt;
+&lt;li&gt;1 year domain name on a selection of 25 TLDs&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Namecheap
+&lt;ul&gt;
+&lt;li&gt;1 year domain name registration on my-name.me&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;AWS Educate
+&lt;ul&gt;
+&lt;li&gt;$100 of AWS credits&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;DigitalOcean
+&lt;ul&gt;
+&lt;li&gt;$50 of cloud hosting credits&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Microsoft Azure
+&lt;ul&gt;
+&lt;li&gt;$100 of Azure credits&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Heroku
+&lt;ul&gt;
+&lt;li&gt;Free Hobby Dyno for 2 years&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;serverless-functions&quot;&gt;Serverless Functions&lt;/h2&gt;
+&lt;p&gt;&lt;img src=&quot;https://d1.awsstatic.com/product-marketing/Lambda/Diagrams/product-page-diagram_Lambda-WebApplications%202.c7f8cf38e12cb1daae9965ca048e10d676094dc1.png&quot; alt=&quot;AWS Lambda&quot;&gt;&lt;/p&gt;
+&lt;p&gt;Designing your server side with stateless functions in mind from the start
+can give you access to quite a few generous free tiers. Here are the free
+offerings from a few major cloud providers. I recommend starting with GCP
+due to the large limit and high quality documentation.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;IBM Cloud Functions
+&lt;ul&gt;
+&lt;li&gt;5 million executions per month&lt;/li&gt;
+&lt;li&gt;Node.js, Python, Go, Swift, PHP, Ruby, Java, C#&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;GCP Cloud Functions
+&lt;ul&gt;
+&lt;li&gt;2 million executions per month&lt;/li&gt;
+&lt;li&gt;Node.js, Python, Go&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;AWS Lambda
+&lt;ul&gt;
+&lt;li&gt;1 million executions per month&lt;/li&gt;
+&lt;li&gt;Node.js, Python, Go, Ruby, Java, C#&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Microsoft Azure Functions
+&lt;ul&gt;
+&lt;li&gt;1 million executions per month&lt;/li&gt;
+&lt;li&gt;Node.js, Python, Java, C#&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;li&gt;Alibaba Cloud Function Compute
+&lt;ul&gt;
+&lt;li&gt;1 million executions per month&lt;/li&gt;
+&lt;li&gt;Node.js, Python, PHP, Java, C#&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&quot;paas-platform-as-a-service&quot;&gt;PaaS (Platform as a Service)&lt;/h2&gt;
+&lt;h2 id=&quot;kubernetes--containerized-apps&quot;&gt;Kubernetes &amp;amp; Containerized Apps&lt;/h2&gt;
+</content:encoded></item></channel></rss>
