@@ -3,7 +3,7 @@ import type { APIRoute } from "astro"
 import { experimental_AstroContainer as AstroContainer } from "astro/container"
 import { render } from "astro:content"
 import { getPosts, postPath } from "../posts"
-import { siteMetadata } from "../site.mjs"
+import { siteMetadata, sitePath } from "../site.mjs"
 
 export const GET: APIRoute = async ({ site }) => {
   const container = await AstroContainer.create()
@@ -24,7 +24,7 @@ export const GET: APIRoute = async ({ site }) => {
   return rss({
     title: siteMetadata.title,
     description: siteMetadata.description,
-    site: site!,
+    site: new URL(sitePath(), site),
     items,
   })
 }

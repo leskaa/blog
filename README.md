@@ -13,4 +13,6 @@ Use Node.js 22.23.4 or newer and Corepack.
 
 ## Deployment
 
-Set `SITE_URL` to the public site's absolute origin and run `corepack yarn build`. Publish `dist/` on a static host, using `404.html` for unknown URLs. No server adapter is needed. Without `SITE_URL`, RSS links use the local preview origin; do not deploy that build publicly. Run `corepack yarn preview` to inspect the built output locally.
+GitHub Pages serves this project at [leskaa.github.io/blog/](https://leskaa.github.io/blog/) from `gh-pages:/docs`. To publish an update, build from `master` with `SITE_URL=https://leskaa.github.io/blog/ corepack yarn test`, then replace the contents of `docs/` on `gh-pages` with the contents of `dist/`, including `.nojekyll`. Commit and push the `gh-pages` branch to publish it.
+
+For a different static host, set `SITE_URL` to the full public URL, including any path prefix, and run `corepack yarn build`. Run `corepack yarn preview` to inspect the built output locally.

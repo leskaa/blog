@@ -1,4 +1,5 @@
 import { getCollection } from "astro:content"
+import { sitePath } from "./site.mjs"
 
 export async function getPosts() {
   return (await getCollection("posts")).sort(
@@ -7,7 +8,7 @@ export async function getPosts() {
   )
 }
 
-export const postPath = (id: string) => `/${id}/`
+export const postPath = (id: string) => sitePath(`${id}/`)
 
 const dateFormat = new Intl.DateTimeFormat("en-US", {
   dateStyle: "long",

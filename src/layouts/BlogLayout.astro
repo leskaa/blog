@@ -3,7 +3,7 @@ import "@fontsource/patua-one/latin-400.css"
 import "@fontsource/cabin-condensed/latin-400.css"
 import "@fontsource/cabin-condensed/latin-700.css"
 import "../styles/blog.css"
-import { siteMetadata } from "../site.mjs"
+import { siteMetadata, sitePath } from "../site.mjs"
 
 interface Props {
   title: string
@@ -33,12 +33,12 @@ const {
     <meta name="twitter:creator" content={siteMetadata.author} />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <link rel="icon" href="/favicon.ico" />
-    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" href={sitePath("favicon.ico")} />
+    <link rel="manifest" href={sitePath("manifest.webmanifest")} />
     <link
       rel="alternate"
       type="application/rss+xml"
-      href="/rss.xml"
+      href={sitePath("rss.xml")}
       title={siteMetadata.title}
     />
   </head>
@@ -47,10 +47,10 @@ const {
       <header class="site-header">
         {home ? (
           <h1>
-            <a href="/">{siteMetadata.title}</a>
+            <a href={sitePath()}>{siteMetadata.title}</a>
           </h1>
         ) : (
-          <a href="/">{siteMetadata.title}</a>
+          <a href={sitePath()}>{siteMetadata.title}</a>
         )}
       </header>
       <main>

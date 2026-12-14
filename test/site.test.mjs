@@ -6,8 +6,9 @@ import { fileURLToPath } from "node:url"
 import { siteMetadata } from "../src/site.mjs"
 
 const publicDir = fileURLToPath(new URL("../dist/", import.meta.url))
-const siteUrl = process.env.SITE_URL ?? "http://localhost:4321"
-const postPath = "/1-30-2020/"
+const siteUrl = new URL(process.env.SITE_URL ?? "http://localhost:4321")
+const basePath = siteUrl.pathname.replace(/\/?$/, "/")
+const postPath = "1-30-2020/"
 const postTitle = "Hosting Side Projects for Free"
 const postDescription =
   "Students should not be limited by the costs of cloud hosting when determining what projects they want to build. Here are some ways to host your next side project without paying for anything."
@@ -70,13 +71,23 @@ test("the home page advertises an RSS feed with an absolute post permalink", () 
   const feed = tags(read("index.html"), "link").find(
     (tag) => tag.rel === "alternate" && tag.type === "application/rss+xml"
   )
-  assert.equal(feed?.href, "/rss.xml")
-  const rss = read(feed.href)
+  assert.equal(feed?.href, `${basePath}rss.xml`)
+  assert.ok(
+    tags(read("index.html"), "a").some(
+      (tag) => tag.href === `${basePath}${postPath}`
+    )
+  )
+  assert.ok(
+    tags(read(`${postPath}index.html`), "a").some(
+      (tag) => tag.href === basePath
+    )
+  )
+  const rss = read("rss.xml")
   const item = rss
     .match(/<item>[\s\S]*?<\/item>/g)
     ?.find((entry) => entry.includes(postTitle))
   assert.ok(item, "RSS contains the published post")
-  const permalink = new URL(postPath, siteUrl).href
+  const permalink = new URL(`${basePath}${postPath}`, siteUrl).href
   assert.ok(item.includes(`<link>${permalink}</link>`), "RSS item link")
   assert.ok(item.includes(`>${permalink}</guid>`), "RSS item GUID")
   assert.match(item, /<content:encoded>[\s\S]*?A critical part of your resume/)
@@ -96,8 +107,11 @@ test("portrait variants are published and the post retains its Markdown image", 
     "the portrait has an alternate source for higher-density screens"
   )
   for (const src of new Set([portrait.src, ...sources])) {
-    assert.match(src, /^\//)
-    assert.ok(statSync(path.join(publicDir, src)).size > 0, src)
+    assert.ok(src.startsWith(basePath), src)
+    assert.ok(
+      statSync(path.join(publicDir, src.slice(basePath.length))).size > 0,
+      src
+    )
   }
 
   const markdownImage = tags(read(`${postPath}index.html`), "img").find(

@@ -1,13 +1,13 @@
 {
   "name": "Async Apprentice",
   "short_name": "Async Apprentice",
-  "start_url": "/",
+  "start_url": "./",
   "background_color": "#ffffff",
   "theme_color": "#663399",
   "display": "minimal-ui",
   "icons": [
     {
-      "src": "/favicon.ico",
+      "src": "favicon.ico",
       "sizes": "16x16",
       "type": "image/x-icon"
     }

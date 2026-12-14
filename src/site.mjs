@@ -4,3 +4,5 @@ export const siteMetadata = {
   description: "A blog about internships in the tech industry.",
   github: "leskaa",
 }
+
+export const sitePath = (path = "") => `${import.meta.env.BASE_URL}${path}`
