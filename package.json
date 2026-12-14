@@ -7,28 +7,28 @@
   "bugs": {
     "url": "https://github.com/gatsbyjs/gatsby/issues"
   },
+  "packageManager": "yarn@4.19.0",
+  "engines": {
+    "node": ">=22.12.0 <26"
+  },
   "dependencies": {
-    "gatsby": "^2.19.7",
-    "gatsby-image": "^2.2.39",
-    "gatsby-plugin-feed": "^2.3.26",
-    "gatsby-plugin-google-analytics": "^2.1.34",
-    "gatsby-plugin-manifest": "^2.2.39",
-    "gatsby-plugin-offline": "^3.0.32",
-    "gatsby-plugin-react-helmet": "^3.1.21",
-    "gatsby-plugin-sharp": "^2.4.3",
-    "gatsby-plugin-typography": "^2.3.21",
-    "gatsby-remark-copy-linked-files": "^2.1.36",
-    "gatsby-remark-images": "^3.1.42",
-    "gatsby-remark-prismjs": "^3.3.30",
-    "gatsby-remark-responsive-iframe": "^2.2.31",
-    "gatsby-remark-smartypants": "^2.1.20",
-    "gatsby-source-filesystem": "^2.1.46",
-    "gatsby-transformer-remark": "^2.6.48",
-    "gatsby-transformer-sharp": "^2.3.13",
-    "prismjs": "^1.19.0",
-    "react": "^16.12.0",
-    "react-dom": "^16.12.0",
-    "react-helmet": "^5.2.1",
+    "gatsby": "^5.16.1",
+    "gatsby-plugin-feed": "^5.16.0",
+    "gatsby-plugin-image": "^3.16.0",
+    "gatsby-plugin-manifest": "^5.16.0",
+    "gatsby-plugin-sharp": "^5.16.0",
+    "gatsby-plugin-typography": "^5.16.0",
+    "gatsby-remark-copy-linked-files": "^6.16.0",
+    "gatsby-remark-images": "patch:gatsby-remark-images@npm%3A7.16.0#./.yarn/patches/gatsby-remark-images-query-string.patch",
+    "gatsby-remark-prismjs": "^7.16.0",
+    "gatsby-remark-responsive-iframe": "^6.16.0",
+    "gatsby-remark-smartypants": "^6.16.0",
+    "gatsby-source-filesystem": "^5.16.0",
+    "gatsby-transformer-remark": "^6.16.0",
+    "gatsby-transformer-sharp": "^5.16.0",
+    "prismjs": "^1.30.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
     "react-typography": "^0.16.19",
     "typeface-cabin-condensed": "^0.0.72",
     "typeface-patua-one": "^0.0.71",
@@ -36,7 +36,18 @@
     "typography-theme-funston": "^0.16.19"
   },
   "devDependencies": {
+    "@babel/core": "^7.29.6",
     "prettier": "^1.19.1"
+  },
+  "resolutions": {
+    "@graphql-codegen/plugin-helpers/lodash": "4.18.1",
+    "css-minimizer-webpack-plugin/serialize-javascript": "7.1.5",
+    "external-editor/tmp": "0.2.7",
+    "gatsby/path-to-regexp": "0.1.13",
+    "gatsby/uuid": "11.1.1",
+    "gatsby/webpack-dev-middleware": "7.4.6",
+    "query-string": "10.0.1",
+    "sharp": "0.35.6"
   },
   "homepage": "https://github.com/gatsbyjs/gatsby-starter-blog#readme",
   "keywords": [
@@ -55,6 +66,6 @@
     "start": "npm run develop",
     "serve": "gatsby serve",
     "clean": "gatsby clean",
-    "test": "echo \"Write tests! -> https://gatsby.dev/unit-testing\" && exit 1"
+    "test": "gatsby build && node --test test/site.test.js"
   }
 }

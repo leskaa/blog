@@ -1,6 +1,7 @@
+const title = `Async Apprentice`
 module.exports = {
   siteMetadata: {
-    title: `Async Apprentice`,
+    title,
     author: `Alex Leska`,
     description: `A blog about internships in the tech industry.`,
     siteUrl: `https://gatsby-starter-blog-demo.netlify.com/`,
@@ -45,15 +46,52 @@ module.exports = {
         ],
       },
     },
+    `gatsby-plugin-image`,
     `gatsby-transformer-sharp`,
     `gatsby-plugin-sharp`,
     {
-      resolve: `gatsby-plugin-google-analytics`,
+      resolve: `gatsby-plugin-feed`,
       options: {
-        //trackingId: `ADD YOUR TRACKING ID HERE`,
+        feeds: [
+          {
+            title,
+            output: `rss.xml`,
+            query: `
+              {
+                allMarkdownRemark(
+                  sort: { frontmatter: { date: DESC } }
+                  limit: 1000
+                ) {
+                  nodes {
+                    frontmatter {
+                      title
+                      date
+                    }
+                    fields {
+                      slug
+                    }
+                    excerpt
+                    html
+                  }
+                }
+              }
+            `,
+            serialize: ({ query: { site, allMarkdownRemark } }) =>
+              allMarkdownRemark.nodes.map(node => {
+                const url = new URL(node.fields.slug, site.siteMetadata.siteUrl)
+                  .href
+                return {
+                  ...node.frontmatter,
+                  description: node.excerpt,
+                  url,
+                  guid: url,
+                  custom_elements: [{ "content:encoded": node.html }],
+                }
+              }),
+          },
+        ],
       },
     },
-    `gatsby-plugin-feed`,
     {
       resolve: `gatsby-plugin-manifest`,
       options: {
@@ -66,15 +104,11 @@ module.exports = {
         icon: `content/assets/gatsby-icon.png`,
       },
     },
-    `gatsby-plugin-react-helmet`,
     {
       resolve: `gatsby-plugin-typography`,
       options: {
         pathToConfigModule: `src/utils/typography`,
       },
     },
-    // this (optional) plugin enables Progressive Web App + Offline functionality
-    // To learn more, visit: https://gatsby.dev/offline
-    // `gatsby-plugin-offline`,
   ],
 }

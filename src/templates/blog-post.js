@@ -14,10 +14,6 @@ class BlogPostTemplate extends React.Component {
 
     return (
       <Layout location={this.props.location} title={siteTitle}>
-        <SEO
-          title={post.frontmatter.title}
-          description={post.frontmatter.description || post.excerpt}
-        />
         <article>
           <header>
             <h1
@@ -81,6 +77,15 @@ class BlogPostTemplate extends React.Component {
 }
 
 export default BlogPostTemplate
+
+export function Head({ data: { markdownRemark: post } }) {
+  return (
+    <SEO
+      title={post.frontmatter.title}
+      description={post.frontmatter.description || post.excerpt}
+    />
+  )
+}
 
 export const pageQuery = graphql`
   query BlogPostBySlug($slug: String!) {

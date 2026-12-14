@@ -40,6 +40,17 @@ _Have another more specific idea? You may want to check out our vibrant collecti
 
     Open the `my-blog-starter` directory in your code editor of choice and edit `src/pages/index.js`. Save your changes and the browser will update in real time!
 
+## Testing
+
+Run `corepack yarn test` to build the site and check the generated page metadata,
+RSS feed, and images.
+
+Gatsby 5.16.1 brings in an experimental `react-server-dom-webpack` package that
+requires a React version incompatible with the Gatsby router's React 18 peer
+range. Yarn reports this mismatch even for this static site, which does not use
+React Server Components. Keep stable React 18 until Gatsby resolves the
+conflicting peer requirements upstream.
+
 ## 🧐 What's inside?
 
 A quick look at the top-level files and directories you'll see in a Gatsby project.
