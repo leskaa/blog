@@ -1,0 +1,33 @@
+diff --git a/cjs/index.js b/cjs/index.js
+index c481a21358905a973d0117b3966e0d2bea80c6b9..c2ab4983780870970fbbe8f4886edb55df2e0520 100644
+--- a/cjs/index.js
++++ b/cjs/index.js
+@@ -106,7 +106,7 @@ class CodeFileLoader {
+             if (errors.length === 1) {
+                 throw errors[0];
+             }
+-            throw new utils_1.AggregateError(errors, `Reading from ${pointer} failed ; \n ` + errors.map((e) => e.message).join('\n'));
++            throw new AggregateError(errors, `Reading from ${pointer} failed ; \n ` + errors.map((e) => e.message).join('\n'));
+         }
+         return finalResult;
+     }
+@@ -133,7 +133,7 @@ class CodeFileLoader {
+             if (errors.length === 1) {
+                 throw errors[0];
+             }
+-            throw new utils_1.AggregateError(errors, `Reading from ${pointer} failed ; \n ` + errors.map((e) => e.message).join('\n'));
++            throw new AggregateError(errors, `Reading from ${pointer} failed ; \n ` + errors.map((e) => e.message).join('\n'));
+         }
+         return finalResult;
+     }
+diff --git a/esm/index.js b/esm/index.js
+index c2c7ffdba66c1a3c8602c78fe9a96da4fef31cf5..efa9ee0032e365adf2d3e7676d384e430a2c6c13 100644
+--- a/esm/index.js
++++ b/esm/index.js
+@@ -1,5 +1,5 @@
+ import { isSchema, parse } from 'graphql';
+-import { asArray, isValidPath, parseGraphQLSDL, isDocumentNode, AggregateError, } from '@graphql-tools/utils';
++import { asArray, isValidPath, parseGraphQLSDL, isDocumentNode } from '@graphql-tools/utils';
+ import { gqlPluckFromCodeString, gqlPluckFromCodeStringSync, } from '@graphql-tools/graphql-tag-pluck';
+ import globby from 'globby';
+ import unixify from 'unixify';
